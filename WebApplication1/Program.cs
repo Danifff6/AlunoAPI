@@ -5,6 +5,24 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<AlunoAPIContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("AlunoAPIContext") ?? throw new InvalidOperationException("Connection string 'AlunoAPIContext' not found.")));
 
+builder.Services.AddCors(option =>
+{
+    option.AddPolicy("PolicyApiEtec", olifrans =>
+    {
+        olifrans.AllowAnyMethod();
+        olifrans.AllowAnyHeader();
+        olifrans.AllowAnyOrigin();
+
+    });
+}
+);
+
+
+
+
+
+
+
 // Add services to the container.
 
 builder.Services.AddControllers();
@@ -22,6 +40,8 @@ builder.Services.AddCors(options =>
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
+app.UseCors("PolicyApiEtec");
+
 app.UseCors("AllowAll");
 
 app.UseHttpsRedirection();
